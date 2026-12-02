@@ -5,11 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Comunicación Asertiva | ADSO</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --verde:#39A900; --verde-osc:#2d8500; --azul:#00304D; --suave:#F2F7F1; --tinta:#1c2b33; }
+    html { scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { font-family:'Source Sans 3',system-ui,sans-serif; color:var(--tinta); font-size:1.075rem; line-height:1.65; }
+    h1,h2,h3,h4,h5,h6,.navbar-brand { font-family:'Bricolage Grotesque',system-ui,sans-serif; }
+    .barra { background:var(--azul); border-bottom:3px solid var(--verde); }
+    .barra .nav-link { color:rgba(255,255,255,.8); }
+    .barra .nav-link:hover, .barra .nav-link.active { color:#fff; box-shadow:inset 0 -3px 0 var(--verde); }
+    .hero { background:var(--azul); color:#fff; padding:4.5rem 0; }
+    .hero h1 { font-weight:700; font-size:clamp(2rem,4.5vw,3.2rem); line-height:1.1; max-width:20ch; }
+    .hero .lead { color:rgba(255,255,255,.85); max-width:38ch; }
+    .burbujas { display:flex; flex-direction:column; gap:.9rem; }
+    .burbuja { max-width:23rem; padding:.7rem 1rem; border-radius:1.25rem 1.25rem 1.25rem .3rem; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25); }
+    .burbuja:nth-child(even) { align-self:flex-end; border-radius:1.25rem 1.25rem .3rem 1.25rem; }
+    .burbuja small { display:block; color:rgba(255,255,255,.7); font-size:.82rem; }
+    .burbuja.asertiva { background:var(--verde); border-color:var(--verde); color:var(--azul); font-weight:600; }
+    .burbuja.asertiva small { color:rgba(0,48,77,.85); }
+    section h2 { font-weight:700; color:var(--azul); line-height:1.15; margin-bottom:1.25rem; padding-left:.9rem; border-left:6px solid var(--verde); }
+    .bg-light { background:var(--suave) !important; }
+    .card { border:0; border-left:5px solid var(--verde); border-radius:.4rem; box-shadow:0 1px 4px rgba(0,48,77,.15); }
+    .card-title { color:var(--azul); font-weight:700; }
+    .card li::marker { color:var(--verde); }
+    .table thead th { background-color:var(--azul) !important; color:#fff !important; border-color:var(--azul); }
+    .table tbody th { color:var(--azul); background:var(--suave); }
+    .accordion-button:not(.collapsed) { background:var(--azul); color:#fff; box-shadow:none; }
+    .accordion-button:not(.collapsed)::after { filter:brightness(0) invert(1); }
+    .accordion-button:focus { box-shadow:0 0 0 .2rem rgba(57,169,0,.35); }
+    .btn-primary { --bs-btn-bg:var(--verde-osc); --bs-btn-border-color:var(--verde-osc); --bs-btn-hover-bg:#236800; --bs-btn-hover-border-color:#236800; --bs-btn-active-bg:#236800; --bs-btn-active-border-color:#236800; }
+    .btn-outline-primary { --bs-btn-color:var(--azul); --bs-btn-border-color:var(--azul); --bs-btn-hover-bg:var(--azul); --bs-btn-hover-border-color:var(--azul); --bs-btn-active-bg:var(--azul); }
+    .reflexion { max-width:46rem; }
+    .pie { background:var(--azul); border-top:3px solid var(--verde); }
+    .completar { background:#fff3cd; border-left:4px solid #ffc107; padding:.5rem .75rem; }
+  </style>
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#barra" data-bs-offset="90">
 
   <!-- MENÚ -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+  <nav id="barra" class="navbar navbar-expand-lg navbar-dark sticky-top barra">
     <div class="container">
       <a class="navbar-brand" href="#inicio">Comunicación Asertiva</a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
@@ -28,10 +63,26 @@
   </nav>
 
   <!-- PORTADA -->
-  <header id="inicio" class="bg-light text-center py-5">
+  <header id="inicio" class="hero">
     <div class="container">
-      <h1>La comunicación asertiva en el desarrollo de software</h1>
-      <p class="lead">Tecnólogo en Análisis y Desarrollo de Software</p>
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <p class="mb-2 text-white-50">Tecnólogo en Análisis y Desarrollo de Software · SENA Medellín · Ficha 3494620</p>
+          <h1>La comunicación asertiva en el desarrollo de software</h1>
+          <p class="lead mt-3 mb-4">Lo que aprendimos en el trimestre sobre cómo comunicarnos, con las evidencias de nuestros trabajos.</p>
+          <a href="#intro" class="btn btn-primary btn-lg me-2 mb-2">Empezar</a>
+          <a href="#evidencias" class="btn btn-outline-light btn-lg mb-2">Ver evidencias</a>
+        </div>
+        <div class="col-lg-5">
+          <p class="text-white-50 small mb-3">Un mismo problema: un compañero no entregó su parte del proyecto.</p>
+          <div class="burbujas">
+            <div class="burbuja"><small>Pasiva</small>“No te preocupes, yo lo hago.”</div>
+            <div class="burbuja"><small>Agresiva</small>“¡Siempre dejas todo para el final!”</div>
+            <div class="burbuja"><small>Pasivo-agresiva</small>“Claro, no pasa nada… como siempre.”</div>
+            <div class="burbuja asertiva"><small>Asertiva</small>“Me preocupa que no hayamos avanzado, ¿cómo lo organizamos?”</div>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -42,7 +93,6 @@
       <p>La comunicación es la forma en que las personas intercambiamos ideas, emociones e información. No solo ocurre con palabras: también comunicamos con el cuerpo, la voz, la mirada y hasta con la forma de vestir. Comunicarnos bien nos permite entendernos, resolver problemas y construir buenas relaciones.</p>
       <p>La comunicación asertiva consiste en expresar lo que pensamos y sentimos de manera clara, directa y respetuosa, sin agredir al otro y sin callarnos por miedo. Es el punto medio entre quien impone su opinión y quien nunca dice lo que piensa.</p>
       <p>Para un tecnólogo en Análisis y Desarrollo de Software esta habilidad es clave. Permite entender bien los requisitos de un cliente, trabajar en equipo, dar y recibir críticas, negociar plazos y resolver conflictos sin afectar el proyecto. Un buen código no sirve de mucho si el equipo no se entiende.</p>
-      
     </div>
   </section>
 
@@ -92,21 +142,17 @@
           </div></div>
         </div>
 
-                <div class="col-12">
+        <div class="col-12">
           <div class="card"><div class="card-body">
             <h5 class="card-title">Diferencia entre forma, tipo y estilo</h5>
-
             <p><strong>Forma:</strong> es el cómo viaja el mensaje, es decir, el medio o canal que usas. Puede ser verbal (hablada o escrita), no verbal (gestos, postura, tono) o visual (una imagen, un video).</p>
-
-            <p><strong>Tipo:</strong> es la actitud con la que te relacionas con el otro al comunicarte. Es lo que vimos en la tabla de clase: agresiva, pasiva, pasivo-agresiva y asertiva. Responde a la pregunta "¿qué tanto respeto mis derechos y los del otro?".</p>
-
+            <p><strong>Tipo:</strong> es la actitud con la que te relacionas con el otro al comunicarte. Es lo que vimos en la tabla de clase: agresiva, pasiva, pasivo-agresiva y asertiva. Responde a la pregunta “¿qué tanto respeto mis derechos y los del otro?”.</p>
             <p><strong>Estilo:</strong> es tu manera personal y habitual de expresarte: el tono, las palabras que usas, el ritmo, qué tan formal o cercano eres. Depende de tu personalidad, tu cultura y el contexto. Por ejemplo, puedes ser directo, formal, divertido o muy detallista.</p>
-
             <h6 class="mt-4">Un ejemplo con la misma situación</h6>
             <p>Imagina que un compañero no ha entregado su parte del proyecto:</p>
             <ul class="mb-0">
               <li><strong>Forma:</strong> se lo dices en persona o le escribes por WhatsApp.</li>
-              <li><strong>Tipo:</strong> le dices "me preocupa que no hayamos avanzado, ¿cómo lo organizamos?" (asertiva) en vez de gritarle (agresiva) o callarte (pasiva).</li>
+              <li><strong>Tipo:</strong> le dices “me preocupa que no hayamos avanzado, ¿cómo lo organizamos?” (asertiva) en vez de gritarle (agresiva) o callarte (pasiva).</li>
               <li><strong>Estilo:</strong> lo dices de manera formal y breve, o relajada y con humor.</li>
             </ul>
           </div></div>
@@ -197,11 +243,8 @@
       <h2 class="mb-3">Reto: tipos de comunicación</h2>
       <p>En el reto de clase identificamos los tipos de comunicación que usamos las personas todos los días: la pasiva, la agresiva, la pasivo-agresiva y la asertiva. Analizamos escenas de un video y en cada una reconocimos qué tipo de comunicación mostraba cada personaje.</p>
       <p>Lo más importante fue darnos cuenta de que la comunicación pasivo-agresiva es la más difícil de notar, porque la persona dice una cosa y actúa de otra manera. También vimos que la comunicación asertiva no es "ganar" una discusión, sino decir lo que pensamos cuidando el respeto propio y el de los demás.</p>
-      <p class="completar mb-0">Texto base: agreguen aquí qué les costó, qué tipo de comunicación creen que usan más y qué quieren mejorar.</p>
     </div>
   </section>
-
- 
 
   <!-- EVIDENCIAS -->
   <section id="evidencias" class="py-5">
@@ -220,30 +263,26 @@
           <div id="taller1" class="accordion-collapse collapse show" data-bs-parent="#acordeonEvidencias">
             <div class="accordion-body">
               <h4 class="mb-3">La sapa caramelo</h4>
-
+              <p class="text-muted small">Palabras clave analizadas en clase: moco, estaca, nudo, tapa y esperanza.</p>
               <p>
                 Estaba la sapa caramelo, sentada en la orilla del río Cauca, en el peñasco más alto de la región.
                 Mirando el panorama, pensando en su infancia y en aquellos momentos que aún le causaban dolor.
               </p>
-
               <p>
                 Cuando era niña, sus compañeros se burlaron de ella porque se le salió un moco delante de todos.<br>
                 Ella, recordando todo el dolor que le causó,<br>
                 agarró una estaca y en el piso la clavó,<br>
                 gritando con mucha ira por las risas de aquellos niños.
               </p>
-
               <p>
                 Con un nudo en la garganta, la sapa caramelo recordando aquellos tiempos,<br>
                 donde la ira se apoderaba de ella, pensando en todo el daño que ocasionó.
               </p>
-
               <p>
                 Tenía una botella en la mano, lentamente procedió a quitarle la tapa,<br>
                 pero justo en ese momento otro recuerdo le llegó.
               </p>
-
-              <p class="fst-italic">
+              <p class="fst-italic mb-0">
                 Recordó a su amigo...<br>
                 Su amigo, que fue víctima igual que ella.<br>
                 Y a pesar de tanto dolor, la sapa caramelo a su amigo ayudó.<br>
@@ -291,7 +330,7 @@
               </ol>
 
               <h6>5. Preguntas del video</h6>
-              <ul>
+              <ul class="mb-0">
                 <li>Escena 1: comunicación agresiva</li>
                 <li>Escena 2: comunicación asertiva</li>
                 <li>Escena 3: comunicación agresiva</li>
@@ -326,8 +365,8 @@
           <div id="taller4" class="accordion-collapse collapse" data-bs-parent="#acordeonEvidencias">
             <div class="accordion-body">
               <p>Trabajo en equipo: kinesis, microexpresiones, proxemia, paralenguaje, emblemas, ademanes, vestimenta, protocolo y saludo.</p>
-              <a href="evidencias/taller4-comunicacion-no-verbal.docx" download class="btn btn-primary me-2">Descargar trabajo escrito (Word)</a>
-              <a href="https://github.com/angieet17/Comunicaciones/releases/download/v1.0/taller4-presentacion-el-abuelo.3.pptx" class="btn btn-outline-primary">Descargar presentación (PowerPoint)</a>
+              <a href="evidencias/taller4-comunicacion-no-verbal.docx" download class="btn btn-primary me-2 mb-2">Descargar trabajo escrito (Word)</a>
+              <a href="https://github.com/angieet17/Comunicaciones/releases/download/v1.0/taller4-presentacion-el-abuelo.3.pptx" class="btn btn-outline-primary mb-2">Descargar presentación (PowerPoint)</a>
             </div>
           </div>
         </div>
@@ -337,27 +376,20 @@
   </section>
 
   <!-- REFLEXIONES -->
-   <!-- REFLEXIONES -->
   <section id="reflexiones" class="py-5 bg-light">
     <div class="container">
-      <h2 class="mb-2">Reflexiones</h2>
+      <h2>Reflexiones</h2>
       <p class="text-muted mb-4">Lo que aprendió cada integrante al terminar el trimestre.</p>
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card h-100"><div class="card-body">
-            <h5 class="card-title">Angie Johana Rodríguez Riaño</h5>
-            <p class="completar small mb-0">Durante este trimestre aprendí que la comunicación no solo consiste en hablar, sino también en la manera en que expresamos nuestras ideas y nos relacionamos con los demás. Conocer la comunicación agresiva, pasiva y pasivo-agresiva me ayudó a identificar comportamientos que pueden generar conflictos y a entender la importancia de expresar lo que pienso de una manera clara y respetuosa. También aprendí que la comunicación no verbal, como los gestos, las posturas y los movimientos, puede transmitir mucho de lo que sentimos, incluso sin decir una palabra.<br><br>
-
-            Todo esto puede ser muy útil en el ámbito laboral, especialmente en el desarrollo de software, donde constantemente se trabaja en equipo, se comparten ideas, se reciben críticas y se deben solucionar problemas. Tener una comunicación asertiva puede ayudarme a expresar mis opiniones, escuchar a mis compañeros y resolver diferencias sin generar conflictos. Considero que aprender a comunicarme mejor no solo me ayuda como estudiante, sino que también me prepara para ser una mejor profesional y trabajar de manera más efectiva con otras personas.</p>
-          </div></div>
-        </div>
-
-      </div>
+      <div class="card reflexion"><div class="card-body p-4">
+        <h5 class="card-title mb-3">Angie Johana Rodríguez Riaño</h5>
+        <p>Durante este trimestre aprendí que la comunicación no solo consiste en hablar, sino también en la manera en que expresamos nuestras ideas y nos relacionamos con los demás. Conocer la comunicación agresiva, pasiva y pasivo-agresiva me ayudó a identificar comportamientos que pueden generar conflictos y a entender la importancia de expresar lo que pienso de una manera clara y respetuosa. También aprendí que la comunicación no verbal, como los gestos, las posturas y los movimientos, puede transmitir mucho de lo que sentimos, incluso sin decir una palabra.</p>
+        <p class="mb-0">Todo esto puede ser muy útil en el ámbito laboral, especialmente en el desarrollo de software, donde constantemente se trabaja en equipo, se comparten ideas, se reciben críticas y se deben solucionar problemas. Tener una comunicación asertiva puede ayudarme a expresar mis opiniones, escuchar a mis compañeros y resolver diferencias sin generar conflictos. Considero que aprender a comunicarme mejor no solo me ayuda como estudiante, sino que también me prepara para ser una mejor profesional y trabajar de manera más efectiva con otras personas.</p>
+      </div></div>
     </div>
   </section>
 
   <!-- PIE DE PÁGINA -->
-  <footer class="bg-dark text-white text-center py-3">
+  <footer class="pie text-white text-center py-3">
     <p class="mb-0">Comunicación Asertiva-Angie Rodriguez · ADSO · 2026</p>
   </footer>
 
